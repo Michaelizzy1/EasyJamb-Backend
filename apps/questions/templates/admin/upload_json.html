@@ -1,0 +1,13 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<p>{{ help_text }}</p>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <p><input type="file" name="files" accept=".json" multiple required></p>
+  {% if publish_option %}
+    <p><label><input type="checkbox" name="publish"> Publish straight away</label></p>
+  {% endif %}
+  <input type="submit" value="Upload">
+</form>
+{% endblock %}
