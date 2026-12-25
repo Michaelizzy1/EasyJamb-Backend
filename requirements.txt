@@ -1,5 +1,10 @@
-Django>=5.2,<5.3
-djangorestframework>=3.16,<4
-python-dotenv>=1.0,<2
-whitenoise>=6.9,<7
-gunicorn>=23; sys_platform != "win32"
+asgiref==3.14.0
+dj-database-url==3.2.0
+Django==5.2.20
+djangorestframework==3.18.3
+gunicorn==27.0.1
+psycopg2-binary==2.9.13
+python-dotenv==1.2.4
+sqlparse==0.6.1
+tzdata==2026.6
+whitenoise==6.12.0
