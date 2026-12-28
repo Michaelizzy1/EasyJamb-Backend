@@ -3,7 +3,38 @@ from django.core.exceptions import ValidationError
 
 from apps.exams.models import Test, TestQuestion
 
+from .images import check_data_uri
 from .models import Passage, Question, Subject
+
+
+# The subjects the app knows. A new one must be added to the app too.
+SUBJECTS = {
+    "english": "Use of English",
+    "mathematics": "Mathematics",
+    "physics": "Physics",
+    "chemistry": "Chemistry",
+    "biology": "Biology",
+    "economics": "Economics",
+    "government": "Government",
+    "literature": "Literature in English",
+    "commerce": "Commerce",
+    "accounting": "Principles of Accounts",
+    "geography": "Geography",
+    "crs": "Christian Religious Studies",
+    "irs": "Islamic Studies",
+    "agriculture": "Agricultural Science",
+    "history": "History",
+    "computer": "Computer Studies",
+    "home_economics": "Home Economics",
+    "hausa": "Hausa",
+    "igbo": "Igbo",
+    "yoruba": "Yoruba",
+    "french": "French",
+    "arabic": "Arabic",
+    "art": "Art",
+    "music": "Music",
+    "phe": "Physical and Health Education",
+}
 
 
 def _answer_fields(q):
@@ -28,7 +59,7 @@ def import_subject(data):
     slug = data["subject"]
     subject = Subject.objects.filter(slug=slug).first()
     if subject is None:
-        subject = Subject(slug=slug, name=str(slug).title())
+        subject = Subject(slug=slug, name=SUBJECTS.get(slug, str(slug).title()))
         subject.full_clean()
         subject.save()
 
@@ -61,6 +92,7 @@ def import_subject(data):
                 year=q.get("year"),
                 passage=passages.get(ref),
                 explanation=q.get("explanation") or "",
+                image=check_data_uri(q["image"]) if q.get("image") else "",
                 **_answer_fields(q),
             )
             item.full_clean()

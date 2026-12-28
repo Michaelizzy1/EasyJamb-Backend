@@ -59,6 +59,7 @@ class Question(models.Model):
     option_d = models.CharField(max_length=500)
     answer = models.CharField(max_length=1, choices=ANSWERS)
     explanation = models.TextField(blank=True)
+    image = models.TextField(blank=True)  # a data URI, see images.py
     is_active = models.BooleanField(default=True, help_text="Untick to remove from the app.")
     updated_at = models.DateTimeField(auto_now=True, db_index=True)
 

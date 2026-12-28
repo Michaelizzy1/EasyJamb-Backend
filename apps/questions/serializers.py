@@ -14,7 +14,7 @@ class QuestionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Question
         fields = ["id", "subject", "topic", "year", "passage", "question",
-                  "options", "answerIndex", "explanation"]
+                  "options", "answerIndex", "explanation", "image"]
 
     def get_passage(self, obj):
         return obj.passage.text if obj.passage else None
