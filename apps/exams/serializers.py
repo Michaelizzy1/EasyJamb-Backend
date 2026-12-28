@@ -13,7 +13,8 @@ class TestQuestionSerializer(serializers.ModelSerializer):
         fields = ["id", "question", "options"]
 
     def get_options(self, obj):
-        return [obj.option_a, obj.option_b, obj.option_c, obj.option_d]
+        options = [obj.option_a, obj.option_b, obj.option_c, obj.option_d]
+        return options + [obj.option_e] if obj.option_e else options
 
 
 class TestSerializer(serializers.ModelSerializer):

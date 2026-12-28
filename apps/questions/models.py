@@ -42,7 +42,7 @@ class Passage(models.Model):
 
 
 class Question(models.Model):
-    ANSWERS = [("A", "A"), ("B", "B"), ("C", "C"), ("D", "D")]
+    ANSWERS = [("A", "A"), ("B", "B"), ("C", "C"), ("D", "D"), ("E", "E")]
 
     # The id the app knows the question by.
     code = models.CharField(max_length=50, unique=True, default=new_code, editable=False)
@@ -57,6 +57,7 @@ class Question(models.Model):
     option_b = models.CharField(max_length=500)
     option_c = models.CharField(max_length=500)
     option_d = models.CharField(max_length=500)
+    option_e = models.CharField(max_length=500, blank=True)
     answer = models.CharField(max_length=1, choices=ANSWERS)
     explanation = models.TextField(blank=True)
     image = models.TextField(blank=True)  # a data URI, see images.py
@@ -70,5 +71,7 @@ class Question(models.Model):
         return self.question[:60]
 
     def clean(self):
+        if self.answer == "E" and not self.option_e.strip():
+            raise ValidationError({"answer": "There is no option E."})
         if self.passage_id and self.subject_id and self.passage.subject_id != self.subject_id:
             raise ValidationError({"passage": "This passage belongs to another subject."})

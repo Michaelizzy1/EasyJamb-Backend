@@ -39,16 +39,19 @@ SUBJECTS = {
 
 def _answer_fields(q):
     options = q.get("options")
-    if not isinstance(options, list) or len(options) != 4:
-        raise ValueError("needs exactly four options")
+    if isinstance(options, list) and len(options) == 5 and not str(options[4] or "").strip():
+        options = options[:4]  # an empty option E
+    if not isinstance(options, list) or len(options) not in (4, 5):
+        raise ValueError("needs four or five options")
     index = q.get("answerIndex")
-    if type(index) is not int or not 0 <= index <= 3:
-        raise ValueError("answerIndex must be 0, 1, 2 or 3")
-    a, b, c, d = (str(o) for o in options)
+    if type(index) is not int or not 0 <= index < len(options):
+        raise ValueError("answerIndex does not match the options")
+    a, b, c, d, e = [str(o) for o in options] + [""] * (5 - len(options))
     return {
         "question": q.get("question") or "",
         "option_a": a, "option_b": b, "option_c": c, "option_d": d,
-        "answer": "ABCD"[index],
+        "option_e": e,
+        "answer": "ABCDE"[index],
     }
 
 

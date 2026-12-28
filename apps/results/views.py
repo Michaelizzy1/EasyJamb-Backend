@@ -37,7 +37,7 @@ class SubmitResult(APIView):
         # Mark on the server.
         questions = list(test.questions.all())
         score = sum(
-            data["answers"].get(str(q.pk)) == "ABCD".index(q.answer) for q in questions
+            data["answers"].get(str(q.pk)) == "ABCDE".index(q.answer) for q in questions
         )
 
         _, created = Submission.objects.get_or_create(

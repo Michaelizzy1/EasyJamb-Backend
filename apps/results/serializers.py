@@ -7,7 +7,7 @@ class SubmissionSerializer(serializers.Serializer):
     name = serializers.CharField()
     phone = serializers.CharField()
     school = serializers.CharField()
-    answers = serializers.DictField(child=serializers.IntegerField(min_value=0, max_value=3))
+    answers = serializers.DictField(child=serializers.IntegerField(min_value=0, max_value=4))
     submittedAt = serializers.DateTimeField()
 
     def validate_answers(self, value):

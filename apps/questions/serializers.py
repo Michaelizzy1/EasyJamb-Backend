@@ -20,7 +20,8 @@ class QuestionSerializer(serializers.ModelSerializer):
         return obj.passage.text if obj.passage else None
 
     def get_options(self, obj):
-        return [obj.option_a, obj.option_b, obj.option_c, obj.option_d]
+        options = [obj.option_a, obj.option_b, obj.option_c, obj.option_d]
+        return options + [obj.option_e] if obj.option_e else options
 
     def get_answerIndex(self, obj):
-        return "ABCD".index(obj.answer)
+        return "ABCDE".index(obj.answer)
