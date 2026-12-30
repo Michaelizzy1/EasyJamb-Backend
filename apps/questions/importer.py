@@ -92,7 +92,7 @@ def import_subject(data):
                 code=code,
                 subject=subject,
                 topic=q.get("topic") or "",
-                year=q.get("year"),
+                year=q.get("year") or data.get("year"),
                 passage=passages.get(ref),
                 explanation=q.get("explanation") or "",
                 image=check_data_uri(q["image"]) if q.get("image") else "",

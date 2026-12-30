@@ -4,7 +4,7 @@
 <p>{{ help_text }}</p>
 <form method="post" enctype="multipart/form-data">
   {% csrf_token %}
-  <p><input type="file" name="files" accept=".json" multiple required></p>
+  <p><input type="file" name="files" accept="{{ accept }}" multiple required></p>
   {% if publish_option %}
     <p><label><input type="checkbox" name="publish"> Publish straight away</label></p>
   {% endif %}

@@ -7,6 +7,9 @@ from django.shortcuts import redirect
 from django.template.response import TemplateResponse
 from django.urls import path
 
+from .archive import read_zip
+from .importer import SUBJECTS
+
 
 class JsonUploadMixin:
     """Adds an Upload JSON button to a model's admin list."""
@@ -14,6 +17,7 @@ class JsonUploadMixin:
     change_list_template = "admin/json_change_list.html"
     upload_help = ""
     publish_option = False
+    accepts_zip = False
 
     def import_data(self, data, request):
         raise NotImplementedError
@@ -37,10 +41,21 @@ class JsonUploadMixin:
                 with transaction.atomic():
                     for file in files:
                         name = file.name
-                        data = json.loads(file.read().decode("utf-8-sig"))
-                        new, old = self.import_data(data, request)
-                        added += new
-                        skipped += old
+                        if self.accepts_zip and name.lower().endswith(".zip"):
+                            entries, ignored = read_zip(file, SUBJECTS)
+                            if ignored:
+                                self.message_user(
+                                    request,
+                                    "Not question files, left out: " + ", ".join(ignored),
+                                    messages.WARNING,
+                                )
+                        else:
+                            text = file.read().decode("utf-8-sig")
+                            entries = [(name, json.loads(text))]
+                        for name, data in entries:
+                            new, old = self.import_data(data, request)
+                            added += new
+                            skipped += old
             except Exception as error:
                 self.message_user(
                     request, f"Nothing was imported. {name} {error}", messages.ERROR
@@ -57,5 +72,6 @@ class JsonUploadMixin:
             "title": "Upload JSON",
             "help_text": self.upload_help,
             "publish_option": self.publish_option,
+            "accept": ".json,.zip" if self.accepts_zip else ".json",
         }
         return TemplateResponse(request, "admin/upload_json.html", context)

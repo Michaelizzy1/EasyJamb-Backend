@@ -58,19 +58,16 @@ class QuestionAdmin(JsonUploadMixin, admin.ModelAdmin):
             return "None"
         return format_html('<img src="{}" style="max-width:320px">', obj.image)
 
-    upload_help = "Choose subject files such as english.json. index.json is not needed."
-
-    subject_choices = SUBJECTS
+    upload_help = (
+        "Choose question files, or a zip of your questions folder "
+        "(subject folders with their files inside)."
+    )
+    accepts_zip = True
 
     def import_data(self, data, request):
-        chosen = request.POST.get("subject", "")
         found = data.get("subject") if isinstance(data, dict) else None
-        if chosen not in SUBJECTS:
-            raise ValueError("Choose a subject.")
-        if found and found != chosen:
-            raise ValueError(f'is a "{found}" file, but you chose "{chosen}".')
-        if isinstance(data, dict):
-            data["subject"] = chosen
+        if found not in SUBJECTS:
+            raise ValueError(f'has an unknown subject "{found}".')
         return import_subject(data)
 
     list_display = ["__str__", "subject", "topic", "year", "is_active"]
