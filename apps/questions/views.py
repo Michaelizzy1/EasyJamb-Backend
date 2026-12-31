@@ -1,4 +1,3 @@
-from django.db.models import Q
 from django.utils import timezone
 from django.utils.crypto import constant_time_compare
 from django.utils.dateparse import parse_datetime
@@ -57,11 +56,24 @@ class QuestionChanges(APIView):
         available = questions.filter(is_active=True)
         if not is_premium(request):
             # Same default as the app when there are no settings yet.
-            years = [2015, 2016] if app is None else [
+            free = [2015, 2016] if app is None else [
                 int(y) for y in app.free_years.split(",") if y.strip()
             ]
-            available = available.filter(Q(year__isnull=True) | Q(year__in=years))
+            # Questions with no year are for premium phones only.
+            available = available.filter(year__in=free)
+        # Every year on offer, without the questions, so free phones can show
+        # the locked ones. Not limited by "since".
+        years = {}
+        for slug, year in (
+            Question.objects.filter(is_active=True, year__isnull=False)
+            .values_list("subject__slug", "year")
+            .distinct()
+            .order_by()
+        ):
+            years.setdefault(slug, []).append(year)
+
         return Response({
+            "years": years,
             "server_time": server_time,
             "subjects": list(Subject.objects.values("slug", "name")),
             "questions": QuestionSerializer(available, many=True).data,

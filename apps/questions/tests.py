@@ -10,7 +10,7 @@ from .models import Question, Subject
 class PremiumQuestionTests(APITestCase):
     def setUp(self):
         subject = Subject.objects.create(slug="english", name="English")
-        for code, year in (("free", 2015), ("paid", 2020)):
+        for code, year in (("free", 2015), ("paid", 2020), ("practice", None)):
             Question.objects.create(
                 code=code, subject=subject, year=year, question="?", option_a="1",
                 option_b="2", option_c="3", option_d="4", answer="A",
@@ -24,7 +24,7 @@ class PremiumQuestionTests(APITestCase):
         phone = Activation.objects.create(device_id="ABCD2345")
         headers = {"X-Device-Id": phone.device_id, "X-Activation-Code": phone.code}
         self.assertEqual(self.ids(), {"free"})
-        self.assertEqual(self.ids(**headers), {"free", "paid"})
+        self.assertEqual(self.ids(**headers), {"free", "paid", "practice"})
         phone.is_revoked = True
         phone.save()
         self.assertEqual(self.ids(**headers), {"free"})
