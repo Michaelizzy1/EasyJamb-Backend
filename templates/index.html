@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Easy Jamb: JAMB CBT practice app</title>
+<link rel="icon" type="image/png" href="{% static 'site/icon.png' %}">
+<meta name="description" content="Practise JAMB CBT questions by subject and take timed mock exams. Download Easy Jamb for Android.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6faf7;--card:#fff;--ink:#102a1e;--soft:#4d6358;--line:#cfe0d5;--green:#0b7a43;--on:#fff;--mark:#ffd84d;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1a13;--card:#14261c;--ink:#e8f3ec;--soft:#a5bcb0;--line:#2b4737;--green:#4fd18b;--on:#06210f;--mark:#8a6d00;--bad:#ff8a80}}
+*{box-sizing:border-box;margin:0}
+body{font-family:Lexend,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:980px;margin:auto;padding:24px}
+.brand{font-weight:800;font-size:1.25rem}
+.hero{padding:56px 0 32px;max-width:640px}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;font-weight:800;margin-bottom:16px}
+p{color:var(--soft)}
+.btn{display:inline-block;background:var(--green);color:var(--on);text-decoration:none;font-weight:600;padding:16px 28px;border-radius:10px;margin:16px 0 8px}
+.btn:focus-visible,.shots:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+small{display:block;color:var(--soft)}
+.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 24px}
+.shots figure{flex:0 0 200px;scroll-snap-align:start;text-align:center}
+.phone{aspect-ratio:9/16;border:6px solid var(--ink);border-radius:26px;background:var(--card);overflow:hidden}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+figcaption{margin-top:8px;color:var(--soft);font-size:.9rem}
+section{padding:40px 0;border-top:2px solid var(--line)}
+section h2{margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+h3{font-size:1.05rem}
+ol{padding-left:20px}
+footer{padding:24px 0;border-top:2px solid var(--line);font-size:.85rem;color:var(--soft)}
+.phone button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.phone button:focus-visible{outline:4px solid var(--mark);outline-offset:-4px}
+dialog{position:fixed;inset:0;width:100%;height:auto;max-width:none;max-height:none;margin:0;border:0;padding:0 0 calc(24px + env(safe-area-inset-bottom));background:#000;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog form{height:56px;flex:none;display:flex;align-items:center;padding:0 4px}
+dialog img{flex:1;min-height:0;width:100%;object-fit:contain}
+dialog button{width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}
+.icon{margin-top:28px}
+.icon img{display:block;border-radius:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">Easy Jamb</header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Practise for JAMB before the real CBT.</h1>
+        <p>Answer questions by subject, take mock exams and see your results on your Android phone.</p>
+        <div class="icon">
+          <img id="app-icon" src="{% static 'site/icon.png' %}" alt="" width="96" height="96">
+        </div>
+        <a class="btn" href="{% static 'site/easy-jamb.apk' %}" download>Download for Android</a>
+        <small>Free to download. APK file.</small>
+      </div>
+    </div>
+
+    <div class="shots" tabindex="0" role="region" aria-label="App screenshots">
+      <figure><div class="phone"><img src="{% static 'site/1.jpg' %}" alt="Home screen"></div><figcaption>Home</figcaption></figure>
+      <figure><div class="phone"><img src="{% static 'site/2.jpg' %}" alt="Practice screen"></div><figcaption>Practice</figcaption></figure>
+      <figure><div class="phone"><img src="{% static 'site/3.jpg' %}" alt="Subject screen"></div><figcaption>Subjects</figcaption></figure>
+      <figure><div class="phone"><img src="{% static 'site/4.jpg' %}" alt="Result screen"></div><figcaption>Result</figcaption></figure>
+      <figure><div class="phone"><img src="{% static 'site/5.jpg' %}" alt="Mock Exam screen"></div><figcaption>Mock Exam</figcaption></figure>
+    </div>
+
+    <section>
+      <h2>What you can do</h2>
+      <div class="grid">
+        <div><h3>Practise by subject</h3><p>Focus on the subjects you need to improve.</p></div>
+        <div><h3>Take a mock exam</h3><p>Get used to answering under exam conditions.</p></div>
+        <div><h3>Check your results</h3><p>See how you did and look back at earlier attempts.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to install</h2>
+      <ol>
+        <li>Tap the download button on your Android phone.</li>
+        <li>Open the downloaded file.</li>
+        <li>If asked, allow your browser to install apps, then tap Install.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>© <span id="year"></span> Easy Jamb. An independent practice app, not affiliated with JAMB.</footer>
+</div>
+<dialog id="viewer" aria-label="Screenshot preview">
+  <form method="dialog">
+    <button aria-label="Back">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>
+    </button>
+  </form>
+  <img id="viewer-img" src="data:," alt="">
+</dialog>
+<script>
+// Shows a placeholder for any screenshot file that is missing
+document.querySelectorAll('.phone img').forEach(img => {
+  const name = img.alt.replace(' screen', '');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 320">
+    <rect width="180" height="320" fill="#e6f2ea"/>
+    <rect width="180" height="56" fill="#0b7a43"/>
+    <text x="16" y="35" font-family="sans-serif" font-size="16" fill="#fff">${name}</text>
+    <g fill="#c3ddcd"><rect x="16" y="76" width="148" height="70" rx="10"/>
+    <rect x="16" y="162" width="148" height="44" rx="10"/><rect x="16" y="218" width="148" height="44" rx="10"/></g>
+    <text x="90" y="296" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4d6358">Placeholder</text></svg>`;
+  const usePlaceholder = () => { img.src = 'data:image/svg+xml,' + encodeURIComponent(svg); };
+  img.addEventListener('error', usePlaceholder, { once: true });
+  if (img.complete && !img.naturalWidth) usePlaceholder();
+});
+
+// Open a larger view when a screenshot is clicked
+const viewer = document.getElementById('viewer');
+const viewerImg = document.getElementById('viewer-img');
+
+document.querySelectorAll('.phone img').forEach(img => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', 'Enlarge ' + img.alt);
+  img.replaceWith(button);
+  button.append(img);
+  button.addEventListener('click', () => {
+    viewerImg.src = img.src;
+    viewerImg.alt = img.alt;
+    viewer.showModal();
+    history.pushState({ viewer: true }, ''); // so Back closes the view
+  });
+});
+
+// Phone or browser Back button closes the view
+window.addEventListener('popstate', () => viewer.close());
+
+// Closing with the arrow or Esc also removes the history entry
+viewer.addEventListener('close', () => { if (history.state?.viewer) history.back(); });
+
+// Placeholder until icon.png is added
+const appIcon = document.getElementById('app-icon');
+const useIconPlaceholder = () => {
+  appIcon.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="#0b7a43"/><text x="24" y="31" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#fff">EJ</text></svg>');
+};
+appIcon.addEventListener('error', useIconPlaceholder, { once: true });
+if (appIcon.complete && !appIcon.naturalWidth) useIconPlaceholder();
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
