@@ -20,7 +20,7 @@ if ACTIVATION_SECRET and (
 ):
     raise ImproperlyConfigured("ACTIVATION_SECRET must be a random phrase of 32+ characters.")
 
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,.onrender.com").split(",")
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,.onrender.com, easyjamb.com.ng").split(",")
 
 INSTALLED_APPS = [
     "django.contrib.admin",
